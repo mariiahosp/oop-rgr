@@ -94,8 +94,6 @@ class GraphViewer:
         self.canvas.xview_moveto(0)
         self.canvas.yview_moveto(0)
 
-    # ---- scrolling and resizing ----
-
     def _bind_scrolling(self) -> None:
         self.canvas.bind("<MouseWheel>", self._on_vertical_scroll)
         self.canvas.bind("<Shift-MouseWheel>", self._on_horizontal_scroll)
@@ -143,8 +141,6 @@ class GraphViewer:
             extra = (visible_width - content_width) / 2
             x1, x2 = x1 - extra, x2 + extra
         self.canvas.configure(scrollregion=(x1, y1, x2, y2))
-
-    # ---- node measuring ----
 
     def _measure(self, node: GraphNode) -> NodeBox:
         rows, card_width = self._prepare_rows(node)
@@ -221,8 +217,6 @@ class GraphViewer:
         if current:
             lines.append(current)
         return lines
-
-    # ---- drawing ----
 
     def _level_label_width(self) -> float:
         return max(

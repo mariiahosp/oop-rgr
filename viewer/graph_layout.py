@@ -4,8 +4,6 @@ from analysis.dependency_graph import DependencyGraph, GraphEdge, GraphNode
 
 
 class NodeBox:
-    """Size of a drawn node and the y offsets where arrows attach to it."""
-
     def __init__(
         self,
         width: float,
@@ -42,8 +40,6 @@ class Route:
 
 
 class _Slot:
-    """A node or a bend point of a long edge inside one layer."""
-
     def __init__(self, layer: int, width: float, node: GraphNode | None = None):
         self.layer = layer
         self.width = width
@@ -187,7 +183,6 @@ class GraphLayout:
         self.width = max(slot.center + slot.width / 2 for layer in self._layers for slot in layer)
 
     def _align_layer(self, layer: list[_Slot], use_upper: bool) -> None:
-        """Moves slots towards their neighbours while keeping order and gaps."""
         desired = []
         for slot in layer:
             neighbours = slot.up if use_upper else slot.down
@@ -252,7 +247,6 @@ class GraphLayout:
         attachments: list[tuple[_Slot, _Slot]],
         avoid_title: bool = False,
     ) -> list[float]:
-        """Spreads edges along a node side, ordered by where they go."""
         grouped: dict[int, list[int]] = {}
         for index, (slot, _) in enumerate(attachments):
             grouped.setdefault(id(slot), []).append(index)

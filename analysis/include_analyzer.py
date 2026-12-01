@@ -40,7 +40,6 @@ class IncludeAnalyzer:
         return path.read_text(encoding="utf-8", errors="replace")
 
     def _strip_comments(self, text: str) -> str:
-        """Removes comments but keeps line breaks, so line numbers stay the same."""
         result: list[str] = []
         index, length = 0, len(text)
         in_block = False
@@ -84,7 +83,6 @@ class IncludeAnalyzer:
         return "".join(result)
 
     def _active_lines(self, text: str) -> list[str | None]:
-        """Returns code lines without comments; lines inside `#if 0` become None."""
         lines: list[str | None] = []
         branches: list[str] = []
 
@@ -144,7 +142,6 @@ class IncludeAnalyzer:
         return includes
 
     def _preview_lines(self, text: str, active: list[str | None]) -> list[str]:
-        """Builds a short listing like in the lecture: includes separated by '...'."""
         original = text.splitlines()
         shown: list[str] = []
         skipped = False
@@ -188,7 +185,6 @@ class IncludeAnalyzer:
         return code
 
     def _description(self, text: str) -> str:
-        """Takes the leading comment block of a file as its human readable description."""
         parts: list[str] = []
         in_block = False
 

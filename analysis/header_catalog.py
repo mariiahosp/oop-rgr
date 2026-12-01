@@ -27,7 +27,6 @@ class HeaderCatalog:
     })
 
     _STANDARD = frozenset({
-        # C++ standard library
         "algorithm", "any", "array", "atomic", "bit", "bitset", "cassert",
         "cctype", "cerrno", "cfloat", "charconv", "chrono", "climits",
         "clocale", "cmath", "codecvt", "compare", "complex", "concepts",
@@ -45,12 +44,10 @@ class HeaderCatalog:
         "syncstream", "system_error", "thread", "tuple", "type_traits",
         "typeindex", "typeinfo", "unordered_map", "unordered_set",
         "utility", "valarray", "variant", "vector", "version",
-        # C standard library
         "assert.h", "ctype.h", "errno.h", "float.h", "inttypes.h",
         "limits.h", "locale.h", "math.h", "setjmp.h", "signal.h",
         "stdarg.h", "stdbool.h", "stddef.h", "stdint.h", "stdio.h",
         "stdlib.h", "string.h", "time.h", "uchar.h", "wchar.h", "wctype.h",
-        # Microsoft C runtime
         "conio.h", "crtdbg.h", "io.h", "malloc.h", "memory.h", "process.h",
         "tchar.h",
     })

@@ -226,7 +226,6 @@ class DependencyGraph:
         self.edges.append(GraphEdge(included, includer))
 
     def _mark_back_edges(self) -> None:
-        """Marks edges that close an include cycle, so the rest forms a DAG."""
         outgoing: dict[str, list[GraphEdge]] = {key: [] for key in self.nodes}
         for edge in self.edges:
             outgoing[edge.includer.key].append(edge)
@@ -257,11 +256,6 @@ class DependencyGraph:
                     stack.append((child, iter(outgoing[child.key])))
 
     def _assign_levels(self) -> None:
-        """Files without #include sit on the bottom row.
-
-        Every other file sits one row above the deepest file it includes.
-        A file that nobody includes can still be in the middle, as MyProg.rc is.
-        """
         forward = [edge for edge in self.edges if not edge.is_back]
         parents: dict[str, list[str]] = {key: [] for key in self.nodes}
         pending = {key: 0 for key in self.nodes}
