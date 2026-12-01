@@ -73,7 +73,10 @@ class DependencyGraphTest(unittest.TestCase):
         level = {node.title: node.level for node in graph.nodes.values() if node.title != "*.h"}
 
         self.assertEqual(level["MyProg.cpp"], 0)
-        self.assertEqual(level["MyProg.rc"], 0)
+        self.assertEqual(level["framework.h"], 1)
+        self.assertEqual(level["MyProg.rc"], 1)
+        self.assertEqual(level["windows.h"], 2)
+        self.assertEqual(level["MyProg.h"], 2)
         self.assertEqual(level["targetver.h"], graph.level_count - 1)
         self.assertEqual(level["resource.h"], graph.level_count - 1)
         for edge in graph.edges:

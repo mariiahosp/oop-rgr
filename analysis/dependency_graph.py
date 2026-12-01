@@ -257,28 +257,28 @@ class DependencyGraph:
                     stack.append((child, iter(outgoing[child.key])))
 
     def _assign_levels(self) -> None:
-        """Longest path from the top; files that include nothing go to the bottom level."""
+        """Files without #include sit on the bottom row.
+
+        Every other file sits one row above the deepest file it includes.
+        A file that nobody includes can still be in the middle, as MyProg.rc is.
+        """
         forward = [edge for edge in self.edges if not edge.is_back]
-        incoming = {key: 0 for key in self.nodes}
-        children: dict[str, list[GraphNode]] = {key: [] for key in self.nodes}
+        parents: dict[str, list[str]] = {key: [] for key in self.nodes}
+        pending = {key: 0 for key in self.nodes}
         for edge in forward:
-            incoming[edge.included.key] += 1
-            children[edge.includer.key].append(edge.included)
+            parents[edge.included.key].append(edge.includer.key)
+            pending[edge.includer.key] += 1
 
-        queue = [node for node in self.nodes.values() if incoming[node.key] == 0]
-        for node in queue:
-            node.level = 0
-
+        rank = {key: 0 for key in self.nodes}
+        queue = [key for key, count in pending.items() if count == 0]
         while queue:
-            node = queue.pop(0)
-            for child in children[node.key]:
-                child.level = max(child.level, node.level + 1)
-                incoming[child.key] -= 1
-                if incoming[child.key] == 0:
-                    queue.append(child)
+            key = queue.pop()
+            for parent in parents[key]:
+                rank[parent] = max(rank[parent], rank[key] + 1)
+                pending[parent] -= 1
+                if pending[parent] == 0:
+                    queue.append(parent)
 
-        bottom = max((node.level for node in self.nodes.values()), default=0)
-        has_parent = {edge.included.key for edge in forward}
+        top = max(rank.values(), default=0)
         for node in self.nodes.values():
-            if not children[node.key] and node.key in has_parent:
-                node.level = bottom
+            node.level = top - rank[node.key]
